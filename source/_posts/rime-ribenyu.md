@@ -13,7 +13,7 @@ repo: SheepYhangCN/rime-ribenyu
 
 {% image https://cdn.jsdmirror.com/gh/SheepYhangCN/sheepyhangcn.github.io/source/assets/images/rime-ribenyu/screenshot.png %}
 于是我就在尽力挤出的空余时间用 DeepSeek Harness 做出了这个
-{% ghcard SheepYhangCN/rime-ribenyu %}
+[SheepYhangCN/rime-ribenyu](https://github.com/SheepYhangCN/rime-ribenyu)
 {% image https://cdn.jsdmirror.com/gh/SheepYhangCN/rime-ribenyu/showcase.png  ratio:495/77 %}
 反复 review 修正，人工测试和检查，断断续续用了两天有余
 {% image https://cdn.jsdmirror.com/gh/SheepYhangCN/sheepyhangcn.github.io/source/assets/images/rime-ribenyu/stat.png %}
