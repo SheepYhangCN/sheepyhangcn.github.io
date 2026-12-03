@@ -3,7 +3,8 @@ title: Hexo，启动！
 date: 2023-12-09 01:04:38
 updated: 2023-12-09 01:04:38
 categories: [博客更新]
-repo: SheepYhangCN/sheepyhangcn.github.io
+source:
+  repository: SheepYhangCN/sheepyhangcn.github.io
 tags:
  - Blog
 ---

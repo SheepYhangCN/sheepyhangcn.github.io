@@ -3,7 +3,8 @@ title: 搭建 AstrBot 并链接到 QQ Bot
 date: 2026-07-14 03:03:11
 updated: 2026-07-14 18:03:33
 categories: [研究记录]
-repo: AstrBotDevs/AstrBot
+source:
+  repository: AstrBotDevs/AstrBot
 ---
 ## 背景故事
 我于 2024 年在阿里云上购置了一台 2 核 2 GiB 内存

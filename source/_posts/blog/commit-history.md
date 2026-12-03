@@ -1,9 +1,10 @@
-﻿---
+---
 title: 新增了修订历史
 date: 2026-04-08 05:59:55
 updated: 2026-04-08 18:02:56
 categories: [博客更新]
-repo: SheepYhangCN/sheepyhangcn.github.io
+source:
+  repository: SheepYhangCN/sheepyhangcn.github.io
 tags: 
  - Blog
 ---

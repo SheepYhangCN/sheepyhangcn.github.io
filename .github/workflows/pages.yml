@@ -28,12 +28,13 @@ jobs:
             ${{ runner.OS }}-npm-cache
       - name: Install Dependencies
         run: npm install
-      - name: Write commit in footer
+      - name: Write commit in settings
         run: |
           COMMIT_SHA=$(git rev-parse HEAD)
           COMMIT_SHA_SHORT=${COMMIT_SHA:0:7}
           COMMIT_URL="https://github.com/SheepYhangCN/sheepyhangcn.github.io/tree/${COMMIT_SHA}"
-          sed -i "s|\[Github\](https://github.com/SheepYhangCN/sheepyhangcn.github.io)|[Github](https://github.com/SheepYhangCN/sheepyhangcn.github.io) [(${COMMIT_SHA_SHORT})](${COMMIT_URL})|" _config.stellar.yml
+          sed -i "s|^\([[:space:]]*value: SheepYhangCN/sheepyhangcn.github.io\)$|\1 (${COMMIT_SHA_SHORT})|" _config.stellar.yml
+          sed -i "s|^\([[:space:]]*\)url: https://github.com/SheepYhangCN/sheepyhangcn.github.io/$|\1url: ${COMMIT_URL}|" _config.stellar.yml
       - name: Build
         run: npm run build
       - name: Upload Pages artifact

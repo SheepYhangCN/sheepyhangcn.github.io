@@ -2,7 +2,9 @@
 title: 自用 HTML & CSS 学习笔记
 date: 2025-09-03 18:32:32
 updated: 2025-12-18 18:38:11
-notebook: notes
+collection:
+  profile: notebook
+  id: notes
 tags:
  - HTML
  - CSS

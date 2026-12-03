@@ -2,7 +2,8 @@
 title: DELTARUNE 汉化技术解析
 date: 2026-06-18 22:44:00
 updated: 2026-06-22 05:35:58
-repo: gm3dr/DeltaruneChinese
+source:
+  repository: gm3dr/DeltaruneChinese
 tags: 
  - 汉化
  - DELTARUNE

@@ -1,7 +1,8 @@
 ---
 title: 持续拷问用户的 Skill：grill-me
 date: 2026-07-14 18:10:33
-repo: mattpocock/skills
+source:
+  repository: mattpocock/skills
 ---
 Vibe Coding 有一个非常难受的点
 就是 LLM 经常会因为 prompt 不够明确等原因而误解意思

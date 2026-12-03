@@ -1,9 +1,16 @@
 ---
 title: 课程表
 date: 1
-menu_id: timetable
-leftbar: recent, related
-rightbar: ghuser, ghrepo, toc
+active_menu: timetable
+leftbar:
+  widgets:
+    - recent
+    - related
+rightbar:
+  widgets:
+    - ghuser
+    - ghrepo
+    - toc
 ---
 
 {% timetable %}

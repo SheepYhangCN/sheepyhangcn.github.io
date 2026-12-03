@@ -1,22 +1,3 @@
-indexs:
-  layout: linklist
-  columns: 2
-  items:
-    - title: 首页
-      url: /
-    - title: 关于
-      url: /about/
-    - title: 分类
-      url: /categories/
-    - title: 标签
-      url: /tags/
-    - title: 笔记
-      url: /notebooks/
-    - title: 归档
-      url: /archives/
-    # - title: 友链
-    #   url: /friends/
-
 welcome:
   layout: markdown
   content: |
@@ -58,5 +39,6 @@ related:
 ghuser:
   layout: ghuser
   username: SheepYhangCN
-  avatar: true # show avatar or not
-  menu: true # show menu or not
+  avatar: true
+  header: true
+  follow: true

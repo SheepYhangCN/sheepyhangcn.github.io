@@ -1,8 +1,9 @@
-﻿---
+---
 title: 让 Prism Launcher 使用 BMCLAPI
 date: 2026-05-22 22:26:26
 updated: 2026-10-22 14:32:55
-repo: SheepYhangCN/prism-meta-bmclapi
+source:
+  repository: SheepYhangCN/prism-meta-bmclapi
 tags: 
  - Minecraft
  - Cloudflare

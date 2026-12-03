@@ -3,7 +3,8 @@ title: 新增RSS Feed
 date: 2024-08-18 01:15:05
 updated: 2025-10-15 13:10:08
 categories: [博客更新]
-repo: SheepYhangCN/sheepyhangcn.github.io
+source:
+  repository: SheepYhangCN/sheepyhangcn.github.io
 tags: 
  - Blog
 ---

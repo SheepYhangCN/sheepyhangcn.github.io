@@ -1,13 +1,18 @@
 name: 计算机技术
-title: 学习笔记 - 计算机技术
-description: 
-  计算机技术相关的自用学习笔记
-base_dir: /notes/tech/
-
-sort: 1
-per_page: 10
-order_by: +date
-license: true
-share: true
-search:
-  filter: /notes/tech/
+headline: 学习笔记
+tagline: 计算机技术相关的自用学习笔记
+description: 计算机技术相关的自用学习笔记
+icon: 'solar:notebook-bookmark-bold-duotone'
+cover: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2779789.png
+route:
+  path: /notes/tech/
+listing:
+  order: 1
+  excerpt_length: 128
+  per_page: 10
+  sort:
+    field: date
+    direction: asc
+footer:
+  license: true
+  share: true

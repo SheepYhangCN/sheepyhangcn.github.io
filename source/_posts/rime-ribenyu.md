@@ -1,7 +1,8 @@
 ---
 title: 拼音输入日文汉字 + 单词转片假名的 Rime 输入方案
 date: 2026-12-01 22:43:04
-repo: SheepYhangCN/rime-ribenyu
+source:
+  repository: SheepYhangCN/rime-ribenyu
 ---
 
 前段时间听闻了一个叫[玛嗒玛嗒](http://madamada.catchingnow.com/)的输入法

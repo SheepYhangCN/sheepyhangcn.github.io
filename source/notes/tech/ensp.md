@@ -2,7 +2,9 @@
 title: 自用 eNSP 学习笔记
 date: 2025-11-07 18:01:10
 updated: 2025-11-07 18:01:10
-notebook: notes
+collection:
+  profile: notebook
+  id: notes
 tags:
  - eNSP
 ---

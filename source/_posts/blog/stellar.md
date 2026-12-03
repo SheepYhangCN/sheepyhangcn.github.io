@@ -3,7 +3,8 @@ title: 本站更换为 Stellar 主题
 date: 2025-10-15 13:10:05
 updated: 2025-10-16 12:30:12
 categories: [博客更新]
-repo: SheepYhangCN/sheepyhangcn.github.io
+source:
+  repository: SheepYhangCN/sheepyhangcn.github.io
 tags: 
  - Blog
 ---

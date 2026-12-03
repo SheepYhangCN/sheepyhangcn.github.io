@@ -1,8 +1,8 @@
-﻿---
+---
 title: 关于
 date: 1
 updated: 2026-07-24 12:33:19
-menu_id: about
+active_menu: about
 ---
 # 关于我
 **憨憨羊の宇航鸽鸽** a.k.a. **SheepYhangCN**

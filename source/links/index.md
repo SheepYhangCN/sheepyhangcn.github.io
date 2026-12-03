@@ -2,9 +2,16 @@
 title: 网站收藏夹
 date: 1
 updated: 2026-07-24 19:22:16
-menu_id: notebooks
-leftbar: notebooks, tagtree
-rightbar: ghuser, ghrepo, toc
+active_menu: notebooks
+leftbar:
+  widgets:
+    - notebooks
+    - tagtree
+rightbar:
+  widgets:
+    - ghuser
+    - ghrepo
+    - toc
 ---
 
 {% quot 工具箱 icon:hashtag el:h5 %}

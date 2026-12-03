@@ -2,7 +2,8 @@
 title: 修复游玩服务器时遇到的 Too Many Registered Channels
 date: 2026-06-08 15:04:30
 updated: 2025-06-29 17:39:29
-repo: SheepYhangCN/FixTooManyRegisteredChannels
+source:
+  repository: SheepYhangCN/FixTooManyRegisteredChannels
 tags: 
  - Minecraft
 ---

@@ -1,745 +1,436 @@
-######## Stellar info ########
-stellar:
-  version: 'main'
-  homepage: 'https://xaoxuu.com/wiki/stellar/'
-  repo: 'https://github.com/SheepYhangCN/hexo-theme-stellar'
-  main_css: /css/main.css
-  main_js: /js/main.js
+# Stellar 2.0 站点配置
+# 文档：https://xaoxuu.com/wiki/stellar/
+# 说明：本文件是主题默认配置的部分覆盖，未列出的字段使用主题默认值。
 
+# 预连接域名；空数组表示不额外预连接。
+preconnect: []
 
-######## head tags ########
-preconnect:
-  # - https://gcore.jsdelivr.net
-  # - https://gcore.jsdelivr.net
-  # - https://unpkg.com
-
-# 一旦设置源站地址，非源站地址将不会被SEO收录，并且访问时弹出提示
-# 如果访问地址不在备用站主机列表，则警告信息为非法克隆
+# 配置 canonical 链接与允许的访问域名，避免镜像站被搜索引擎重复收录。
 canonical:
-  originalHost: blog.sheepyuhang.top # 主站点域名主机，例如 xaoxuu.com
-  officialHosts: # 官方主机列表，每行一个，例如 xaoxuu.vercel.app
+  host: blog.sheepyuhang.top
+  allowed_hosts:
     - sheepyuhang.top
     - www.sheepyuhang.top
     - localhost
     - sheepyhangcn.github.io
 
+# 配置 Open Graph 元数据。
 open_graph:
-  enable: true
-  twitter_id: # for open_graph meta
+  enabled: true
 
+# 配置结构化数据中的社交主页地址。
 structured_data:
-  links: [] # your social links.
+  same_as: []
 
-
-######## Sidebar ########
-# 左上角显示的 logo 区域，包含图标、大标题、副标题
-logo:
-  avatar: '[{config.avatar}](/about/)' # you can set avatar link in _config.yml or '[https://xxx.png](/about/)'
-  title: '[{config.title}](/)' # you can set html tag like: '[<img no-lazy height="32px" src="xxx"/>](/)'
-  subtitle: 不知道，不清楚，不在乎。 | Don't know, don't mind, don't care.
-
-# 侧边栏主功能导航菜单
-menubar:
-  columns: 2 # 一行多少个
-  items: # 可按照自己需求增加，符合以下格式即可
-    # id: 页面中高亮的 menu_id 
-    # theme: 高亮时的颜色，仅 svg 中 fill="currentColor" 时有效
-    # icon: 支持 svg/img 标签，可以定义在 icons.yml 文件中，也支持外部图片的 URL
-    # title: 标题
-    # url: 点击跳转到哪，支持相对路径和绝对路径
+# 配置站点级 Leftbar。
+leftbar:
+  # 配置 Leftbar 固定 Brand 内容。
+  brand:
+    # 控制 Brand 区域的搜索按钮。
+    search: true
+    # 配置品牌图片。
+    image:
+      src: '{config.avatar}'
+      variant: avatar
+    # 设置品牌名称。
+    name: '{config.title}'
+    # 设置品牌标语。
+    tagline: "不知道，不清楚，不在乎。"
+    # 设置品牌链接。
+    href: /about/
+  # 设置 Leftbar 菜单列数（1–5）。
+  menu_columns: 2
+  # 设置 Leftbar 菜单项。
+  menu:
     - id: post
-      theme: '#1BCDFC'
-      icon: solar:planet-bold-duotone
       title: 博客
+      icon: 'solar:planet-bold-duotone'
       url: /
+      accent: '#1BCDFC'
     - id: about
-      theme: '#3DC550'
-      icon: solar:documents-bold-duotone
       title: 关于
+      icon: 'solar:documents-bold-duotone'
       url: /about/
+      accent: '#3DC550'
     - id: timetable
-      theme: '#F44336'
-      icon: solar:timetable
       title: 课表
+      icon: 'solar:timetable'
       url: /timetable/
+      accent: '#F44336'
     - id: notebooks
-      theme: '#FA6400'
-      icon: solar:notebook-bookmark-bold-duotone
       title: 笔记
+      icon: 'solar:notebook-bookmark-bold-duotone'
       url: /notebooks/
+      accent: '#FA6400'
     - id: friends
-      theme: '#F44336'
-      icon: solar:chat-square-like-bold-duotone
       title: 友链
+      icon: 'solar:chat-square-like-bold-duotone'
       url: /friends/
+      accent: '#F44336'
+  # 配置 Leftbar 固定底部区域。
+  footer:
+    # 设置操作项。
+    actions:
+      - type: link
+        title: lit.link
+        icon: 'social:lit-link'
+        url: https://lit.link/sheepyuhang
+      - type: link
+        title: 邮件
+        icon: 'social:mail'
+        url: mailto:contact@sheepyuhang.top
+      - type: link
+        title: GitHub
+        icon: 'social:github'
+        url: https://github.com/SheepYhangCN
+      - type: link
+        title: 哔哩哔哩
+        icon: 'social:bilibili'
+        url: https://space.bilibili.com/252906762
+      - type: link
+        title: YouTube
+        icon: 'social:youtube'
+        url: https://www.youtube.com/@SheepYhangCN
+      - type: link
+        title: RSS
+        icon: 'social:rss'
+        url: /rss.xml
 
+# 配置主内容区页脚。
+footer:
+  # 设置主内容区页脚导航分栏；空数组表示不显示分栏。
+  sitemap: []
+  # 设置主内容区页脚正文。
+  content: |
+    © 2023 - 2026 [{author.name}](/about/) | 联系我：[contact@sheepyuhang.top](mailto:contact@sheepyuhang.top)
+    本站所有文章除特别声明外，均采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) 许可协议，转载请注明出处。
+    [萌ICP备20258328号](https://icp.gov.moe/?keyword=20258328) | [RSS](/rss.xml) | [Sitemap](/sitemap.xml)
+    [隐私政策](/privacy-policy/) | <a href="#" id="open_preferences_center">更新你的 Cookie 设定</a>
 
-######## Main ########
-# 站点主结构树
-site_tree:
-  # -- 列表类页面 -- #
-  # 主页配置
+# 配置各页面与内容 Profile 的专属设置、路由、导航和 Region 默认值。
+profiles:
+  # 配置主页。
   home:
-    leftbar: welcome, recent
-    rightbar: ghuser, tagtree
-  # 博客列表页配置
-  index_blog:
-    base_dir: blog # 只影响自动生成的页面路径
-    menu_id: post # 未在 front-matter 中指定 menu_id 时，layout 为 post 的页面默认使用这里配置的 menu_id
-    leftbar: recent # for categories/tags/archives
-    rightbar: ghuser
-  # 博客专栏列表页配置
-  index_topic:
-    base_dir: topic # 只影响自动生成的页面路径
-    menu_id: post # 未在 front-matter 中指定 menu_id 时，layout 为 topic 的页面默认使用这里配置的 menu_id
-  # 文档列表页配置
-  index_wiki:
-    base_dir: wiki # 只影响自动生成的页面路径
-    menu_id: wiki # 未在 front-matter 中指定 menu_id 时，layout 为 wiki 的页面默认使用这里配置的 menu_id
-    leftbar: related, recent # for wiki
-    rightbar: tagtree
-  # -- 内容类页面 -- #
-  # 博客文章内页配置
-  post:
-    menu_id: post # 未在 front-matter 中指定 menu_id 时，layout 为 post 的页面默认使用这里配置的 menu_id
-    leftbar: recent, related # for pages using 'layout:post'
-    rightbar: ghuser, ghrepo, toc
-  # 博客专栏文章内页配置
-  topic:
-    menu_id: post
-  # 文档内页配置
-  wiki:
-    menu_id: wiki # 未在 front-matter 中指定 menu_id 时，layout 为 wiki 的页面默认使用这里配置的 menu_id
-    leftbar: tree, related, recent # for wiki
-    rightbar: ghrepo, toc
-  # 笔记本列表页配置
-  notebooks:
-    base_dir: notebooks # 笔记本列表页的路径。以及未指定 base_dir 的笔记本的路径前缀。
-    menu_id: notebooks # 笔记本列表页高亮的主导航栏菜单按钮。
-    # 笔记本列表页的左侧栏和右侧栏。
-    leftbar: notebooks, recent, tagtree # recent within all notebooks
-    rightbar: ghuser
-  # 笔记列表页配置
-  notes:
-    # 笔记列表页和笔记页高亮的主导航栏菜单按钮。
-    # 可以在笔记本 yaml 的 menu_id 字段中覆盖此参数。
-    # 可以在笔记的 front-matter/menu_id 中覆盖此参数。
-    menu_id: notebooks
-    # 笔记列表页的左侧栏和右侧栏。可以在笔记本 yaml 的 leftbar 和 rightbar 字段中覆盖此参数。
-    leftbar: notebooks, notestree, tagtree # recent of current notebook
-    rightbar: ghuser, ghrepo, recent
-  # 笔记页配置
-  note:
-    # 笔记页的左侧栏和右侧栏
-    # 可以在笔记本 yaml 的 note_leftbar 和 note_rightbar 字段中覆盖此参数。
-    # 可以在笔记的 front-matter/leftbar 和 rightbar 字段中覆盖此参数。
-    leftbar: notestree, tagtree, recent # recent of current notebook
-    rightbar: ghuser, ghrepo, toc
-  # 作者信息配置
-  author: 
-    base_dir: author # 只影响自动生成的页面路径
-    menu_id: post
-    leftbar: recent, timeline
-    rightbar: timeline
-  # 错误页配置
-  error_page:
-    menu_id:
-    '404': '/404.html'
+    active_menu: post
     leftbar:
+      widgets:
+        - welcome
+        - recent
     rightbar:
-  # 其它自定义页面配置 layout: page
+      widgets:
+        - ghuser
+        - tagtree
+  # 配置博客列表页。
+  blog_index:
+    path: /blog/
+    active_menu: post
+    leftbar:
+      widgets:
+        - recent
+    rightbar:
+      widgets:
+        - ghuser
+  # 配置专栏入口页。
+  topic:
+    path: /topic/
+    active_menu: post
+  # 配置 Wiki 入口页。
+  wiki_index:
+    path: /wiki/
+    leftbar:
+      widgets:
+        - related
+        - recent
+    rightbar:
+      widgets:
+        - tagtree
+  # 配置文章详情页。
+  post:
+    leftbar:
+      widgets:
+        - recent
+        - related
+    rightbar:
+      widgets:
+        - ghuser
+        - ghrepo
+        - toc
+  # 配置 Wiki 详情页。
+  wiki:
+    leftbar:
+      widgets:
+        - tree
+        - related
+        - recent
+    rightbar:
+      widgets:
+        - ghrepo
+        - toc
+  # 配置笔记本列表页。
+  notebooks:
+    path: /notebooks/
+    active_menu: notebooks
+    leftbar:
+      widgets:
+        - notebooks
+        - recent
+        - tagtree
+    rightbar:
+      widgets:
+        - ghuser
+  # 配置笔记本详情页。
+  notebook:
+    active_menu: notebooks
+    leftbar:
+      widgets:
+        - notebooks
+        - notestree
+        - tagtree
+    rightbar:
+      widgets:
+        - ghuser
+        - ghrepo
+        - recent
+    listing:
+      excerpt_length: 128
+      per_page: null
+  # 配置笔记详情页。
+  note:
+    leftbar:
+      widgets:
+        - notestree
+        - tagtree
+        - recent
+    rightbar:
+      widgets:
+        - ghuser
+        - ghrepo
+        - toc
+  # 配置作者页。
+  author:
+    path: /author/
+    active_menu: post
+    leftbar:
+      widgets:
+        - recent
+        - timeline
+    rightbar:
+      widgets:
+        - timeline
+  settings:
+    # 设置设置页的生成路径。
+    path: /settings/
+    # 配置设置页的关于信息。
+    about:
+      # 设置关于信息条目；数组会整体替换。
+      items:
+        # 设置条目名称。
+        - key: 博客框架
+          # 设置条目内容，支持主题模板变量。
+          value: Hexo {hexo.version}
+          # 设置条目链接。
+          url: https://hexo.io/
+        # 设置条目名称。
+        - key: 主题版本
+          # 设置条目内容，支持主题模板变量。
+          value: Stellar {theme.version} (Customized)
+          # 设置条目链接，支持主题模板变量。
+          url: https://github.com/SheepYhangCN/hexo-theme-stellar/tree/main
+        - key: 网页托管
+          value: Github Pages
+          url: https://github.com/SheepYhangCN/sheepyhangcn.github.io/blob/master/.github/workflows/pages.yml
+        - key: 网络加速
+          value: Cloudflare CDN
+          url: https://www.cloudflare.com/
+        - key: 本站源码
+          value: SheepYhangCN/sheepyhangcn.github.io
+          url: https://github.com/SheepYhangCN/sheepyhangcn.github.io/
+    # 设置设置页高亮的主菜单项；null 表示不高亮。
+    active_menu: null
+    # 配置设置页 Leftbar 覆盖项。
+    leftbar:
+      # 设置设置页 Leftbar 内容 Widget；空数组表示显式清空。
+      widgets:
+        - recent
+    # 配置设置页 Rightbar 覆盖项。
+    rightbar:
+      # 设置设置页 Rightbar Widget；空数组表示显式隐藏。
+      widgets: []
+  # 配置错误页。
+  error:
+    path: /404.html
+    image: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/404/1c830bfcd517d.svg
+    comments:
+      enabled: false
+    leftbar:
+      enabled: false
+    rightbar:
+      enabled: false
+  # 配置普通页面。
   page:
-    leftbar: recent
-    rightbar: ghuser, toc
+    leftbar:
+      widgets:
+        - recent
+    rightbar:
+      widgets:
+        - ghuser
+        - toc
 
-
-######## Notebook ########
-notebook:
-  # 如果没有指定 excerpt 和 description，将自动取多长的内容作为文章摘要。
-  auto_excerpt: 128
-  # 可以为某个 tag 设定图标（显示在标签树中）。
-  tagcons:
-    '': solar:hashtag-square-bold
-  # 每页显示多少篇笔记。0 表示不分页，null 则 fallback 到 hexo 的配置。
-  # 可以在笔记本 yaml 的 per_page 字段中覆盖此参数。
-  per_page: null
-  # 笔记的排序方式。默认按照 updated 降序排序。
-  # 可以在笔记本 yaml 的 order_by 字段中覆盖此参数。
-  # 注意：置顶的笔记会始终排在最前面。
-  # 在 front-matter 中设置 pin:true|number 或 sticky:true|number 来置顶。
-  order_by: -updated
-  # 是否在笔记页面显示许可协议。false 表示不显示。true 表示沿用主题许可协议内容。也可以给定具体的文本指定协议内容。
-  # 可以在笔记本 yaml 的 license 字段中覆盖此参数。
-  # 可以在笔记的 front-matter/license 中覆盖此参数。
-  license: false
-  # 是否在笔记页面显示分享按钮。
-  # 可以在笔记本 yaml 的 share 字段中覆盖此参数。
-  # 可以在笔记的 front-matter/share 中覆盖此参数。
-  share: false
-
-
-######## Article ########
+# 配置文章与内容列表的通用展示。
 article:
-  # 文章类型，决定布局风格，可以在 front-matter/topic/wiki 中覆盖此参数
-  type: tech # tech: 默认技术类文章, story: 图文类文章，文字和段落间增距大
-  # 缩进两个文字宽度，适合文字类博客，可以在 front-matter/topic/wiki 中覆盖此参数
-  indent: # true / false
-  # 封面图宽高比
-  cover_ratio: 2
-  # 文章内横幅宽高比
-  banner_ratio: 2.5
-  # 如果没有指定横幅，是否根据 tags 作为关键词搜索横幅图片？
-  auto_banner: false # search from https://source.unsplash.com/
-  # 如果没有指定 excerpt 和 description，将自动取多长的内容作为文章摘要？
-  auto_excerpt: 128
-  # 分类颜色
-  category_color:
-    '探索号': '#f44336'
-  # 文章许可协议
-  license: '本文采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) 许可协议，转载请注明出处。'
-  # 分享
-  share: [link]
-  # 相关文章，需要安装插件 (for layout: post)
-  # npm i hexo-related-popular-posts
-  related_posts:
-    enable: false
-    max_count: 5
+  # 设置文章风格。
+  style: tech
+  # 配置内容列表。
+  listing:
+    cover_ratio: 2
+    excerpt_length: 128
+  # 配置分类颜色。
+  category_colors:
+    探索号: '#f44336'
+  # 控制文章页是否显示阅读时长。
+  show_reading_time: false
+  # 控制相关文章数量；0 表示关闭相关文章。
+  related_posts_limit: 0
+  # 配置文章页脚。
+  footer:
+    license: '本文采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) 许可协议，转载请注明出处。'
+    share: [qrcode, weibo, x, telegram, whatsapp, email]
 
+# 配置外观。
+appearance:
+  # 设置配色模式。
+  color_scheme: auto
+  # 设置外观预设（card / glass / minimal / flat）。
+  preset: glass
+  # 配置排版。
+  typography:
+    content_align: left
+  # 配置圆角。
+  shape:
+    radius:
+      bar: 8px
+  # 配置背景。
+  backgrounds:
+    # 配置 Leftbar 背景。
+    leftbar:
+      type: image
+      image: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.13/image/sidebar-bg1@small.jpg
+      opacity: 0.8
+      backdrop:
+        radius: 100px
+    # 配置页面背景。
+    page:
+      image: https://cdn.jsdmirror.com/gh/SheepYhangCN/sheepyhangcn.github.io/source/assets/images/bg.png
+      backdrop:
+        overlay: var(--bg-a50)
+        saturation: 150%
+        radius: 6px
+
+# 配置搜索。
 search:
-  service: local_search # local_search, algolia_search, todo...
-  local_search: # 在 front-matter 中设置 indexing:false 来避免被搜索索引
-    field: all # post, page, all
-    path: /search.json # 搜索文件存放位置
-    content: true # 是否搜索内容
-    skip_search:  # 指定 path 中的内容不被搜索。
-  algolia_search: # Docsearch https://docsearch.algolia.com/apply/ 申请
-    appId: 
-    apiKey: 
-    indexName: 
-    js: https://gcore.jsdelivr.net/algoliasearch/3/algoliasearch.min.js
+  provider: local
+  local:
+    scope: all
+    include_content: true
+    cache_ttl_seconds: 86400
 
-
-######## Comments ########
+# 配置评论。
 comments:
-  service: giscus # beaudar, utterances, giscus, twikoo, waline, artalk
-  comment_title: ""
-  lazyload: false # true / false
-  custom_css: # artalk,twikoo,... 可以为没有全局启用的评论加载自定义样式
-  # beaudar
-  # https://beaudar.lipk.org/
-  beaudar:
-    repo: xxx/xxx
-    issue-term: pathname
-    issue-number:
-    theme: preferred-color-scheme
-    label:
-    input-position: top # top/bottom 评论框位置
-    comment-order: desc # desc 排序
-    keep-theme: # true/false
-    loading: false
-    branch: main
-  # utterances
-  # https://utteranc.es/
-  utterances:
-    repo: xxx/xxx
-    issue-term: pathname
-    issue-number:
-    theme: preferred-color-scheme
-    label:
-  # giscus
-  # https://giscus.app/zh-CN
+  provider: giscus
+  title: ''
   giscus:
     src: https://giscus.app/client.js
-    data-repo: SheepYhangCN/sheepyhangcn.github.io # [在此输入仓库]
-    data-repo-id: R_kgDOK3dK3g # [在此输入仓库 ID]
-    data-category: Announcements # [在此输入分类名]
+    data-repo: SheepYhangCN/sheepyhangcn.github.io
+    data-repo-id: R_kgDOK3dK3g
+    data-category: Announcements
     data-category-id: DIC_kwDOK3dK3s4CtiOd
     data-mapping: pathname
     data-strict: 0
     data-reactions-enabled: 1
     data-emit-metadata: 0
-    data-input-position: top # top, bottom
+    data-input-position: top
     data-theme: https://cdn.jsdmirror.com/gh/SheepYhangCN/sheepyhangcn.github.io/source/css/transparent_light.css
     data-lang: zh-CN
     crossorigin: anonymous
 
-  # Twikoo
-  # https://twikoo.js.org/
-  twikoo:
-    js: https://gcore.jsdelivr.net/npm/twikoo@1.6/dist/twikoo.all.min.js # 建议锁定版本
-    envId: https://xxx # vercel函数
-
-  # Waline
-  # https://waline.js.org/
-  waline:
-    js: https://gcore.jsdelivr.net/npm/@waline/client@3.1/dist/waline.js
-    css: https://gcore.jsdelivr.net/npm/@waline/client@3.1/dist/waline.css
-    meta_css: https://gcore.jsdelivr.net/npm/@waline/client@3.1/dist/waline-meta.css
-    # Waline server address url, you should set this to your own link
-    serverURL: https://waline.vercel.app
-    # If false, comment count will only be displayed in post page, not in home page
-    commentCount: true
-    # Pageviews count, Note: You should not enable both `waline.pageview` and `leancloud_visitors`.
-    pageview: false
-    # Custom emoji
-    # emoji:
-    #   - https://unpkg.com/@waline/emojis@1.1.0/weibo
-    #   - https://unpkg.com/@waline/emojis@1.1.0/alus
-    #   - https://unpkg.com/@waline/emojis@1.1.0/bilibili
-    #   - https://unpkg.com/@waline/emojis@1.1.0/qq
-    #   - https://unpkg.com/@waline/emojis@1.1.0/tieba
-    #   - https://unpkg.com/@waline/emojis@1.1.0/tw-emoji
-    #   - https://unpkg.com/@waline/emojis@1.1.0/bmoji
-    # 设置自己的图床服务，替换默认的 Base 64 编码嵌入（有体积大小限制），在评论中上传图片更加方便
-    # imageUploader:
-      # 适配了兰空图床V1、V2版本
-      # 以兰空图床V1为例，下列填写内容为：
-      # fileName: file
-      # tokenName: Authorization
-      # api: https://xxxxxx/api/v1/upload
-      # token: Bearer xxxxxxxxxxxxxx
-      # resp: data.links.url
-      # 以兰空图床V2为例，下列填写内容为：
-      # fileName: image
-      # tokenName: token
-      # api: https://xxxxxx/api/upload
-      # token: xxxxxxxxxxxxxx
-      # resp: data.url
-    #   fileName: # 根据版本二选一
-    #   tokenName: # 根据版本二选一
-    #   api: # 图床 api 地址
-    #   token: # 图床验证
-    #   resp: # 图片地址返回值的字段
-
-  # Artalk
-  # https://artalk.js.org/
-  artalk:
-    css: https://unpkg.com/artalk@2.9/dist/Artalk.css
-    js: https://unpkg.com/artalk@2.9/dist/Artalk.js
-    server: # 后端服务地址
-    site: '' # 站点名称
-    darkMode: auto # 其它模式都有问题，慎用，否则后果自负
-    fancybox: true # 是否为评论区启用 fancybox
-    # artalk 有三类图片：1.上传至服务端 2.上传至服务端后利用upgit上传至图床 3.前端上传至图床（本配置为此类）
-    # 配置此项时将覆盖服务端上传能力
-    imageUploader:
-      # 以兰空图床为例，下列填写内容为：
-      # api: 'https://xxxxxx/api/v1/upload' # 图床上传地址
-      # token: 'Bearer xxxxxxxxxxxxxx' # 图床验证
-      # resp: 'data.links.url' # 图片地址返回值的字段
-
-
-######## Footer ########
-footer:
-  social:
-    lit.link:
-      icon: social:lit-link
-      url: https://lit.link/sheepyuhang
-    mail:
-      icon: social:mail
-      url: mailto:contact@sheepyuhang.top
-    github:
-      icon: social:github
-      url: https://github.com/SheepYhangCN
-    bilibili:
-      icon: social:bilibili
-      url: https://space.bilibili.com/252906762
-    youtube:
-      icon: social:youtube
-      url: https://www.youtube.com/@SheepYhangCN
-    rss:
-      icon: social:rss
-      url: /rss.xml
-    # music:
-    #   icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/3845874.svg"/>'
-    #   url: /
-    # unsplash:
-    #   icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/3616429.svg"/>'
-    #   url: /
-    # comments:
-    #   icon: '<img src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/942ebbf1a4b91.svg"/>'
-    #   url: /about/#comments
-  sitemap:
-    # - title: 博客
-    #   items:
-    #     - '[近期发布](/)'
-    #     - '[分类](/blog/categories/)'
-    #     - '[标签](/blog/tags/)'
-    #     - '[归档](/blog/archives/)'
-    # - title: 项目
-    #   items:
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    # - title: 社交
-    #   items:
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    # - title: 关于
-    #   items:
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-    #     - '[xxx](/)'
-  content: | # 支持 Markdown 格式
-    © 2023 - 2026 [{author.name}](/about/) Powered by [Hexo](https://hexo.io) & [{theme.name} (Customized)]({theme.tree})
-    由 Github Pages & Cloudflare CDN 驱动 - 本站源代码仓库见 [Github](https://github.com/SheepYhangCN/sheepyhangcn.github.io)
-    本站所有文章除特别声明外，均采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) 许可协议，转载请注明出处。
-    
-    [萌ICP备20258328号](https://icp.gov.moe/?keyword=20258328) | [RSS](/rss.xml) | [Sitemap](/sitemap.xml)
-    联系我：[contact@sheepyuhang.top](mailto:contact@sheepyuhang.top)
-
-    [隐私政策](/privacy-policy/) | <a href="#" id="open_preferences_center">更新你的 Cookie 设定</a>
-  # 主题用户越多，开发者维护和更新的积极性就越高，如果您喜欢本主题，请在适当的位置显示主题信息和仓库链接以表支持。
-
-
-######## Tag Plugins ########
-tag_plugins:
-  # {% box %} / {% note %}
-  note:
-    default_color: '' # light, dark, red, orange, yellow, green, cyan, blue, purple, warning, error
-    border: true # true / false
-  # {% checkbox %}
-  checkbox:
-    interactive: false # enable interactive for user
-  # {% quot %}
+# 配置标签插件。
+tags:
+  # 配置 quot 标签插件的图标。
   quot:
-    default: # 可以自行配置多种图标方案，支持icons.yml中配置的图片key，也支持直接设置svg/png等文件链接
-      prefix: bxs:quote-left
-      suffix: bxs:quote-right
+    # 配置 hashtag 变体。
     hashtag:
-      prefix: solar:hashtag-square-bold
-    question:
-      prefix: ph:seal-question-fill
-  # {% emoji %}
+      prefix: 'solar:hashtag-square-bold'
+      suffix: null
+  # 配置 emoji 标签插件。
   emoji:
-    default: https://gcore.jsdelivr.net/gh/cdn-x/emoticons@3.1/qq/{name}.gif
-    twemoji: https://gcore.jsdelivr.net/gh/twitter/twemoji/assets/svg/{name}.svg
-    qq: https://gcore.jsdelivr.net/gh/cdn-x/emoticons@3.1/qq/{name}.gif
-    aru: https://gcore.jsdelivr.net/gh/cdn-x/emoticons@3.1/aru/{name}.gif
-    tieba: https://gcore.jsdelivr.net/gh/cdn-x/emoticons@3.1/tieba/{name}.png
-    blobcat: https://gcore.jsdelivr.net/gh/cdn-x/emoticons@3.1/blobcat/{name}.gif
-  icon:
-    # 留空时，图标和文字颜色相同
-    default_color: accent # theme, accent, red, orange, yellow, green, cyan, blue, purple
-  # {% button 标题 链接 %}
-  button:
-    default_color: theme # theme, accent, red, orange, yellow, green, cyan, blue, purple
-  # {% image %}
-  image:
-    fancybox: true # true, false
-  # {% copy xxx %}
-  copy:
-    toast: 复制成功
-  # {% timeline %}
-  timeline:
-    max-height: 80vh
-  # {% mark %}
+    default_source: qq
+  # 配置 mark 标签插件。
   mark:
-    default_color: yellow # light, dark, red, orange, yellow, green, cyan, blue, purple, warning, error
-  # {% hashtag %}
-  hashtag:
-    default_color: # red, orange, yellow, green, cyan, blue, purple
-  # {% okr o1 percent:50 status:in_track/at_risk/off_track/finished/unfinished %}
-  okr:
-    border: true # 是否显示边框
-    status: # 可以自行增加
-      # 进行中状态
-      in_track:
-        color: blue # red, orange, yellow, green, cyan, blue, purple
-        label: 正常
-      at_risk: 
-        color: yellow
-        label: 风险
-      off_track:
-        color: orange
-        label: 延期
-      # 结果状态
-      finished:
-        color: green
-        label: 已完成
-      unfinished:
-        color: red
-        label: 未完成
-  # {% gallery %}
-  gallery:
-    layout: grid # grid / flow
-    size: mix # s / m / l / xl / mix
-    ratio: square # origin / square
-  chat:
-    api: https://siteinfo.listentothewind.cn/api/v1
+    default_color: yellow
 
+# 配置可选的浏览器功能。
+features:
+  # 配置图片懒加载。
+  lazy_loading:
+    transition: fade
+  # 配置图片查看器。
+  lightbox:
+    selector: '.timenode p>img'
+  # 配置预加载。
+  link_prefetch:
+    enabled: true
+  # 配置入场动画。
+  reveal:
+    enabled: false
+  # 控制是否自动补齐图片元数据。
+  image_optimization:
+    enabled: false
 
-# 基础依赖
-dependencies:
-  jquery: https://gcore.jsdelivr.net/npm/jquery@3.7/dist/jquery.min.js
-  marked: https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js
-  lazyload:
-    js: https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js
-    transition: fade # blur, fade
-    fix_ratio: true # true / false
-
-# 内置服务，按需加载（页面内用到了就会加载，没有用到就不会加载）
-data_services:
-  # 外部 md 渲染
-  mdrender:
-    js: /js/services/mdrender.js
-  # 数据填充类
-  siteinfo:
-    js: /js/services/siteinfo.js
-    # 设置 api 可以自动提取网页标题、图标，服务部署方法：https://github.com/xaoxuu/site-info-api/
-    # 接口测试通过后，把按钮的 href 部分替换成 {href} 之后填写到下方，例如：https://api.xaox.cc/site_info/v1?url={href}
-    api: 
-  ghinfo:
-    js: /js/services/ghinfo.js
-  # 打分
+# 配置第三方服务。
+services:
+  # 配置 Markdown 渲染服务。
+  markdown:
+    js: https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js
+  # 配置站点信息接口。
+  site_info:
+    provider: null
+  # 配置评分接口。
   rating:
-    js: /js/services/rating.js
-    api: https://star-vote.xaox.cc/api/rating
-  # 投票
+    provider: star_vote
+    star_vote:
+      endpoint: https://star-vote.xaox.cc/api/rating
+  # 配置投票接口。
   vote:
-    js: /js/services/vote.js
-    api: https://star-vote.xaox.cc/api/vote
-  # 网格布局类
-  sites:
-    js: /js/services/sites.js
-  friends:
-    js: /js/services/friends.js
-  friends_and_posts:
-    js: /js/services/friends_and_posts.js
-  # 列表布局类
-  timeline:
-    js: /js/services/timeline.js
-  fcircle:
-    js: /js/services/fcircle.js
-  weibo:
-    js: /js/services/weibo.js
-  memos:
-    js: /js/services/memos.js
-  # chat
-  voice: 
-    js: /js/plugins/voice.js
-  video: 
-    js: /js/plugins/video.js
-  download-file: 
-    js: /js/plugins/download-file.js
-  # 最新评论获取类
-  twikoo:
-    js: /js/services/twikoo_latest_comment.js
-  waline:
-    js: /js/services/waline_latest_comment.js
-  artalk:
-    js: /js/services/artalk_latest_comment.js
-  giscus:
-    js: /js/services/giscus_latest_comment.js
+    provider: star_vote
+    star_vote:
+      endpoint: https://star-vote.xaox.cc/api/vote
+  # 配置贡献者信息。
   contributors:
-    edit_this_page: # 从开头开始匹配替换
-      '_posts/': # https://github.com/xaoxuu/xaoxuu.com/blob/main/source/_posts/
-      'wiki/stellar/': https://github.com/xaoxuu/hexo-theme-stellar-docs/blob/main/
-    js: /js/services/contributors.js
+    provider: github
+    github:
+      # 空数组表示不渲染文章页的「本文贡献者」区块。
+      repositories: []
+  # 配置 GitHub 接口地址。
+  github:
+    api_url: https://api.github.com
+    raw_url: https://raw.githubusercontent.com
+    gist_url: https://gist.github.com
 
+# -----------------------------------------------------------------------------
+# 高级注入
+# -----------------------------------------------------------------------------
 
-# 扩展插件接入方法：(插件名下面用 #plugin# 代替)
-# 1. 在这里增加 #plugin# 配置，至少应含有 enable 字段，默认为空（不启用）
-# 2. 新建文件 layout/_plugins/#plugin#.ejs 文件中设置编写加载代码。
-# 2.1. 在该文件中可以直接使用 conf 来读取用户在【步骤 1】填写的配置字段内容
-# 2.2. 如果需要引入 css 或 js，可以使用 utils.css(xxx)、utils.js(xxx)，具体可参考 layout/_plugins/fancybox.ejs
-# 2.3. 如果需要本地 js 文件，请放入 /source/js/plugins 文件夹中，引入方式为：utils.js('/js/plugins/xxx.js');
-# 3. 如果这个插件只需要引入外部文件，可以在【步骤 1】处增加 inject 字段，而无需进入【步骤 2】创建 ejs，参考 katex
-plugins:
-
-  # preload
-  preload:
-    enable: true
-    service: flying_pages # flying_pages
-    flying_pages: https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js
-
-  # https://fancyapps.com/docs/ui/fancybox/
-  # available for {% image xxx %}
-  fancybox:
-    enable: true
-    loader: /js/plugins/fancybox-loader.js
-    js: https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js
-    css: https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css
-    # 让 md 语法图片支持放大可以这样写: .md-text img:not([class]), .md-text .image img
-    # 可以处理评论区的图片（不支持 iframe 类评论系统）例如：
-    # 使用 twikoo 评论可以写: .tk-content img:not([class*="emo"])
-    # 使用 waline 评论可以写: #waline_container .vcontent img
-    selector: .timenode p>img # 多个选择器用英文逗号隔开
-
-  # swiper
-  swiper:
-    enable: true
-    css: https://unpkg.com/swiper@10.3/swiper-bundle.min.css
-    js: https://unpkg.com/swiper@10.3/swiper-bundle.min.js
-
-  # https://scrollrevealjs.org/api/reveal.html
-  scrollreveal:
-    enable: false # 慎用，有些时候打开页面空白
-    js: https://gcore.jsdelivr.net/npm/scrollreveal@4.0/dist/scrollreveal.min.js
-    distance: 8px
-    duration: 500 # ms
-    interval: 50 # ms
-    scale: 1 # 0.1~1
-  
-  # AI 摘要
-  # https://github.com/qxchuckle/Post-Summary-AI
-  tianli_gpt: 
-    enable: #true
-    js: https://jsd.onmicrosoft.cn/gh/qxchuckle/Post-Summary-AI@6.0/chuckle-post-ai.min.js
-    field: post # all, post, wiki
-    key: 5Q5mpqRK5DkwT1X9Gi5e # tianli_gpt key
-    total_length: 1000 # 设置提交的字数限制，默认为1000字，上限为5000，超过5000字符将被截断
-    typewriter: true # 打字机动画 
-    summary_directly: true # 是否直接显示摘要，否则显示 AI 简介
-    rec_method: all # all, web # 文章推荐方式，all：匹配数据库内所有文章进行推荐，web：仅当前站内的文章，默认all
-    hide_shuttle: true # 是否隐藏矩阵穿梭
-    summary_toggle: false
-    interface:
-      name: AI摘要
-      introduce: '我是文章辅助AI: QX-AI，点击下方的按钮，让我生成本文简介、推荐相关文章等。'
-      version: TianliGPT
-      button: ["介绍自己", "推荐文章", "生成摘要", "矩阵穿梭"]
-
-
-  # Katex - The fastest math typesetting library for the web
-  # https://katex.org/docs/autorender.html
-  # https://github.com/KaTeX/KaTeX
-  # 使用 hexo-renderer-markdown-it-plus 作为公式渲染器：npm uninstall hexo-renderer-marked --save npm install hexo-renderer-markdown-it-plus --save
-  katex:
-    enable: #true # hexo-renderer-markdown-it-plus 默认开启 katex，此选项仅用于引入样式
-    inject: |
-      <link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/katex@0.16/dist/katex.min.css" integrity="sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0" crossorigin="anonymous">
-  
-  # MathJax
-  # 需在Markdown文件开头加入mathjax: true
-  # 推荐使用Pandoc: npm uninstall hexo-renderer-marked --save & npm install hexo-renderer-pandoc --save
-  mathjax:
-    v3: false # 若使用 v3，需將 js 設置為 https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js
-    enable: # true # 可以在特定文章的 front-matter 中设置 mathjax: true 来开启，也可以在这里设置全局开启
-    js: https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML
-
-  # Mermaid - markdwon to flow chart, seq chart, class chart ...
-  # 需要安装 npm install --save hexo-filter-mermaid-diagrams
-  # 使用时 需要在Markdown文件开头加入 mermaid: true
-  # 使用示例：
-  # ```mermaid
-  # graph LR
-  #   A(Section A) -->|option 1| B(Section A)
-  #   B -->|option 2| C(Section C)
-  # ```
-  mermaid:
-    enable: # true # 可以在特定文章的 front-matter 中设置 mermaid: true 来开启，也可以在这里设置全局开启
-    style_optimization: false # use custom style in stellar
-    # js: https://unpkg.com/mermaid@9.0.0/dist/mermaid.min.js
-    js: https://gcore.jsdelivr.net/npm/mermaid@v9/dist/mermaid.min.js
-    # Available themes: default | dark | forest | neutral
-    theme: neutral
-  
-  # 代码块复制按钮
-  copycode:
-    enable: true
-    default_text: '复制'
-    success_text: '已复制'
-    toast: 复制成功
-  
-  # 赫蹏 (Heti) - 专为中文网页内容设计的排版样式增强
-  # https://github.com/sivan/heti
-  heti:
-    enable: false # 此插件会和代码块冲突，仅适用于纯中文博主。
-    css: https://unpkg.com/heti@0.9/umd/heti.min.css
-    js: https://unpkg.com/heti@0.9/umd/heti-addon.min.js
-
-
-
-style:
-  prefers_theme: auto # auto / light / dark
-  smooth_scroll: true # true / false 开启时如果目录过长可能无法准确定位
-  font-size:
-    root: 16px # 改这个会影响全局所有文字的字号
-    body: 17px # 影响正文区域的字号，如果改成 px 则不受 root 影响
-    code: 85% # 相较于其所在行的文本大小，建议用百分比
-    codeblock: 0.8125rem # 13px
-  font-family:
-    body: 'system-ui, "Microsoft Yahei", "Segoe UI", Arial, sans-serif'
-    code: 'Menlo, Monaco, Consolas, system-ui, monospace, sans-serif'
-    codeblock: 'Menlo, Monaco, Consolas, system-ui, monospace, sans-serif'
-  text-align: left
-  prefix:
-    h2: https://api.iconify.design/ci:heading-h2.svg
-  border-radius:
-    card-l: 24px # 侧边栏、文章横幅位置的圆角
-    card: 16px # 文章内大部分卡片的圆角
-    card-s: 12px # 文章内小型卡片的圆角
-    bar: 8px # 横条类元素的圆角
-    image-l: 24px # 非技术类文章插图圆角
-    image: 16px # 技术类文章插图圆角
-    image-s: 8px # 评论区图片圆角（部分评论支持）
-  color:
-    # 主题色配置（不会根据明暗动态调整，请设置为通用的颜色）
-    theme: 'hsl(192 98% 55%)' # 主题色
-    accent: 'hsl(14 100% 57%)' # 强调色
-    link: 'hsl(207 90% 54%)' # 超链接颜色
-  animated_avatar:
-    animate: auto # auto, always
-    background: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp
-  codeblock:
-    scrollbar: 4px
-    highlightjs_theme: https://gcore.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/styles/atom-one-dark.min.css
-  loading:
-    loading: 正在加载
-    error: 加载失败，请稍后重试。
-  gradient: # https://webgradients.com/
-    start: 'linear-gradient(to right, hsl(215, 95%, 64%), hsl(195, 95%, 60%), hsl(165, 95%, 56%), hsl(165, 95%, 56%), hsl(195 95% 60%), hsl(215, 95%, 64%))'
-  leftbar:
-    # 可以设置：纯色/渐变色/图片作为背景
-    background-color: var(--card) # var(--block)
-    background-image: url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.13/image/sidebar-bg1@small.jpg)
-    blur-px: 100px
-    blur-bg: var(--bg-a60)
-    background-opacity: 0.8
-  paginator:
-    prev: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/arrow/f049bbd4e88ec.svg
-    next: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/arrow/064b95430caf4.svg
-  error_page: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/404/1c830bfcd517d.svg
-  site: # 使用 background-image 后，blur 设置才有效
-    background-image: url(https://cdn.jsdmirror.com/gh/SheepYhangCN/sheepyhangcn.github.io/source/assets/images/bg.png)
-    blur-px: 6px
-    blur-bg: var(--bg-a50)
-    blur-sat: 150%
-  # 技术文章内页各级标题前面的符号
-  header_prefix:
-    h2: '#'
-    h3: '='
-    h4: '|'
-    h5: ':'
-
-
-default:
-  avatar: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg
-  link: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/link/8f277b4ee0ecd.svg
-  cover: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg
-  image: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2659360.svg
-  project: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2779789.png
-  banner: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/banner/books.jpg
-  topic: https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/10433048.png
-  loading: https://api.iconify.design/eos-icons:three-dots-loading.svg?color=%231cd0fd
-  # loading: https://github.githubassets.com/images/mona-loading-dark.gif
-  image_onerror: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E"
-
-api_host:
-  ghapi: api.github.com
-  ghraw: raw.githubusercontent.com
-  gist: gist.github.com
-  # https://github.com/anuraghazra/github-readme-stats
-  ghcard: github-readme-stats.vercel.app
-
-
-
-# 非资深hexo开发者尽量不要动这块
-system:
-  # hexo 支持输出的链接格式众多，维护成本高，为了减少出错，统一成推荐的格式。
-  override_pretty_urls: true
+# 原样注入页面的可信内容。
+inject:
+  # 原样注入到 </head> 前的站点定制样式。
+  head_end: |
+    <style>
+      /* 左侧栏内容宽度微调：让欢迎卡中的整句中文单行显示（默认 200px 会折行）。 */
+      @media screen and (min-width: 769px) { :root { --side-content-width: 228px } }
+      /* 侧栏折叠为抽屉时沿用同一套宽度；244px 让手机端欢迎卡保持单行，min() 防止小屏溢出。 */
+      @media screen and (max-width: 768px) { :root { --side-content-width: min(244px, calc(100vw - 96px)) } }
+      /* 恢复 v1 的卡片半透明：--card 从纯白改为 50% 白（深色 25%）。 */
+      :root { --card: hsl(0 0% 100% / 0.5) }
+      :root[data-theme='dark'] { --card: hsl(0 0% 100% / 0.25) }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --card: hsl(0 0% 100% / 0.25) } }
+    </style>
