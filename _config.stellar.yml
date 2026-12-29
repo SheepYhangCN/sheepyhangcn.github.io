@@ -67,6 +67,11 @@ leftbar:
       icon: 'solar:chat-square-like-bold-duotone'
       url: /friends/
       accent: '#F44336'
+    - id: travellings
+      title: "开往"
+      icon: 'solar:subway'
+      url: https://www.travellings.cn/go-robots.html
+      accent: '#BD00E8'
   # 配置 Leftbar 固定底部区域。
   footer:
     # 设置操作项。
